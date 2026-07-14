@@ -1,0 +1,76 @@
+<div class="auth-page">
+  <a routerLink="/" class="auth-back-home">&larr; Back to Home</a>
+
+  <div class="auth-brand">
+    <div class="auth-brand-logo">
+      <img src="/assets/images/logo.png" alt="Ridek" />
+    </div>
+
+    <div class="auth-brand-copy">
+      <span class="auth-brand-eyebrow">Welcome Back</span>
+      <p class="auth-brand-title">Your next ride is<br />just one sign in away.</p>
+      <p class="auth-brand-sub">
+        Track your bookings, save your favourite pickup spots, and book drop,
+        round and tour trips faster.
+      </p>
+    </div>
+
+    <div class="auth-brand-stats">
+      <div>
+        <p>24/7</p>
+        <p>Customer Support</p>
+      </div>
+      <div>
+        <p>5+</p>
+        <p>Cities Covered</p>
+      </div>
+      <div>
+        <p>100%</p>
+        <p>Verified Drivers</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="auth-form-panel">
+    <div class="auth-form-card">
+      <h1 class="auth-form-title">Sign In</h1>
+      <p class="auth-form-desc">Enter your details to access your Nsk Drop Taxi account.</p>
+
+      <div class="auth-banner" [class.ok]="result()?.ok" [class.err]="result() && !result()?.ok" *ngIf="result()">
+        {{ result()?.message }}
+      </div>
+
+      <form [formGroup]="form" (ngSubmit)="submit()">
+        <div class="auth-field">
+          <label>Email Address</label>
+          <input type="email" placeholder="you@example.com" formControlName="email" />
+          <small class="auth-error" *ngIf="form.get('email')?.invalid && form.get('email')?.touched">
+            Enter a valid email address
+          </small>
+        </div>
+
+        <div class="auth-field">
+          <label>Password</label>
+          <input type="password" placeholder="••••••••" formControlName="password" />
+          <small class="auth-error" *ngIf="form.get('password')?.invalid && form.get('password')?.touched">
+            Password must be at least 6 characters
+          </small>
+        </div>
+
+        <div class="d-flex justify-content-end" style="margin-top:-8px; margin-bottom: 10px;">
+          <a routerLink="/forgot-password" style="font-size: 13px; color:#ff9900; text-decoration:none; font-weight:600;">
+            Forgot Password?
+          </a>
+        </div>
+
+        <button type="submit" class="auth-submit" [disabled]="isLoading()">
+          {{ isLoading() ? 'Signing In...' : 'Sign In' }}
+        </button>
+      </form>
+
+      <p class="auth-footer-link">
+        Don't have an account? <a routerLink="/signup">Create one</a>
+      </p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,100 @@
+<section>
+  <div class="top_head">
+
+  </div>
+  <div class="top_nav" id="top_nav">
+  <div class="container">
+  
+      <div class="row d-flex align-items-center justify-content-start ">
+        <div class="col-lg-2">
+          <img src="/assets/images/logo.png" class="img-fluid" />
+        </div>
+        <div class="col-lg-7">
+          <div class="nav d-none d-lg-block">
+                    <ul class=" nav_item d-flex align-items-center justify-content-between ">
+                        <li><a routerLink="/" (click)="scrollTop()" style="cursor:pointer;">Home</a></li>
+                        <li><a routerLink="/" fragment="about" style="cursor:pointer;">About</a></li>
+                        <li><a routerLink="/" fragment="services" style="cursor:pointer;">Services</a></li>
+                        <li><a routerLink="/" fragment="packages" style="cursor:pointer;">Packages</a></li>
+                        <li><a routerLink="/" fragment="contact" style="cursor:pointer;">Contact Us</a></li>
+                    </ul>
+          </div>
+                </div>
+                <div class="col-lg-3 d-flex align-items-center justify-content-end ">
+                    <ng-container *ngIf="!currentUser(); else loggedInDesktop">
+                      <div class="div px-3 d-none d-lg-block">
+                        <button type="button" class="btn btn-2 hover-slide-right" routerLink="/login">Sign In</button>
+                      </div>
+                      <div class="div d-none d-lg-block">
+                        <button type="button" class="btn btn-2 hover-slide-rightg" routerLink="/signup">Sign Up</button>
+                      </div>
+                    </ng-container>
+                    <ng-template #loggedInDesktop>
+                      <div class="div px-3 d-none d-lg-flex align-items-center">
+                        <span style="font-size: 14px; color:#3B3B3B; font-weight: 500;">
+                          Hi, {{ currentUser()?.user_metadata?.['full_name'] || currentUser()?.email }}
+                        </span>
+                      </div>
+                      <div class="div d-none d-lg-block">
+                        <button type="button" class="btn btn-2 hover-slide-rightg" (click)="signOut()">Sign Out</button>
+                      </div>
+                    </ng-template>
+
+    
+            </div>
+            </div>
+            <div class="mon_nav d-lg-none d-block" id="menu_btn">
+              <i class="fa-solid fa-bars" style="color: #FF9900;font-size: 25px;"></i>
+            </div>
+        </div>
+      
+      </div>
+  
+</section>
+
+<!-- === mobile View Start === -->
+ <section>
+<div class="mobile_nav" id="mobile_nav">
+  <div class="close" id="close_icon">
+    <i class="fa-solid fa-xmark"></i>
+  </div>
+
+  <div class="mobile_nav_content">
+<div class="mobil_contents">
+  <div class="mobile_logo">
+    <img src="/assets/images/logo.png" class="img-fluid">
+  </div>
+  <p *ngIf="!currentUser()"> WELCOME User !</p>
+  <p *ngIf="currentUser()"> WELCOME {{ currentUser()?.user_metadata?.['full_name'] || currentUser()?.email }} !</p>
+  <ul class="mobile-nav">
+   
+    <li class="mobile-item"><a routerLink="/" (click)="scrollTop(); closeMobileMenu()" style="cursor:pointer;">Home</a></li>
+    <hr>
+    <li class="mobile-item"><a routerLink="/" fragment="about" (click)="closeMobileMenu()" style="cursor:pointer;">About</a></li>
+    <hr> 
+    <li class="mobile-item"><a routerLink="/" fragment="services" (click)="closeMobileMenu()" style="cursor:pointer;">Services</a></li>
+    <hr>
+    <li class="mobile-item"><a routerLink="/" fragment="packages" (click)="closeMobileMenu()" style="cursor:pointer;">Packages</a></li>
+    <hr>
+    <li class="mobile-item" ><a routerLink="/" fragment="contact" (click)="closeMobileMenu()" style="cursor:pointer;">Contact</a></li>
+  </ul>
+  <ng-container *ngIf="!currentUser(); else loggedInMobile">
+    <div class="div mt-3">
+      <button type="button" class="btn btn-2 hover-slide-rightg" style="width: 100%;" routerLink="/login">Sign In</button>
+    </div>
+
+    <div class="div mt-3">
+      <button type="button" class="btn btn-2 hover-slide-rightg" style="width: 100%;" routerLink="/signup">Sign Up</button>
+    </div>
+  </ng-container>
+  <ng-template #loggedInMobile>
+    <div class="div mt-3">
+      <button type="button" class="btn btn-2 hover-slide-rightg" style="width: 100%;" (click)="signOut()">Sign Out</button>
+    </div>
+  </ng-template>
+</div>
+  </div> 
+</div>
+
+ </section>
+ <!-- === mobile View End === -->

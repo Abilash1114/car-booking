@@ -1,0 +1,85 @@
+.footer {
+    background-color: #FF9900;
+    padding: 20px 0px 20px 0px;
+}
+
+.footer_logo p {
+    color: white;
+    font-weight: 500;
+    letter-spacing: 0.4px;
+    font-size: 18px;
+}
+
+.content p {
+    text-align: justify;
+    color: white;
+    font-weight: 400;
+    font-size: 14px;
+}
+
+.footer_sub p {
+    color: #433F3F;
+    padding-bottom: 20px !important;
+    text-align: center;
+
+}
+
+.footer_sub {
+ padding-bottom:20px !important;
+}
+
+@media screen and (min-width:380px) and (max-width:768px) {
+    .title_footer{
+      margin-top: 30px !important;
+    }
+}
+
+.footer_sub a{
+    transition: all 0.3s ease-in-out !important;
+}
+
+.footer_sub a :hover{
+    color: white !important;
+    transition: all 0.3s ease-in-out !important;
+}
+
+.title_footer h6{
+    position: relative;
+    color: white !important;
+}
+.title_footer h6::before{
+    content: '';
+    width: 25;
+    height: 2px;
+    background-color: rgb(255, 244, 121);
+    position: absolute;
+    bottom: -10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.div .fa-square-instagram{
+    font-size: 30px !important;
+    color: #433F3F;
+}
+
+.div .fa-facebook{
+    font-size: 30px !important;
+    color: #433F3F;
+}
+
+.div:hover{
+    color: white !important;
+
+}
+
+.fa-location-dot{
+    font-size: 20px;
+    color: #433F3F;
+}
+
+.fa-phone{
+    font-size: 20px;
+    color: #433F3F;
+}

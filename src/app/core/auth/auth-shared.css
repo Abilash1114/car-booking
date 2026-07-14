@@ -1,0 +1,252 @@
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  background: #fff;
+}
+
+/* ===== Left brand panel ===== */
+.auth-brand {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 50px 60px;
+  position: relative;
+  background: radial-gradient(circle at 20% 20%, #3b3b3b 0%, #1c1c1c 60%, #111 100%);
+  color: #fff;
+  overflow: hidden;
+}
+
+.auth-brand::after {
+  content: '';
+  position: absolute;
+  right: -120px;
+  bottom: -120px;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 153, 0, 0.35) 0%, rgba(255, 153, 0, 0) 70%);
+}
+
+.auth-brand-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: "Poppins", system-ui;
+  font-weight: 700;
+  font-size: 26px;
+  letter-spacing: 0.5px;
+  z-index: 1;
+}
+
+.auth-brand-logo img {
+  height: 42px;
+}
+
+.auth-brand-copy {
+  z-index: 1;
+}
+
+.auth-brand-eyebrow {
+  display: inline-block;
+  color: #ff9900;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.auth-brand-title {
+  font-family: "Poppins", system-ui;
+  font-size: 38px;
+  font-weight: 600;
+  line-height: 1.25;
+  margin-bottom: 18px;
+  max-width: 460px;
+}
+
+.auth-brand-sub {
+  color: #c8c8c8;
+  font-size: 15px;
+  line-height: 26px;
+  max-width: 400px;
+}
+
+.auth-brand-stats {
+  display: flex;
+  gap: 40px;
+  z-index: 1;
+  margin-top: 40px;
+}
+
+.auth-brand-stats div p:first-child {
+  font-size: 26px;
+  font-weight: 700;
+  color: #ff9900;
+  font-family: "Poppins", system-ui;
+}
+
+.auth-brand-stats div p:last-child {
+  font-size: 13px;
+  color: #b5b5b5;
+}
+
+/* ===== Right form panel ===== */
+.auth-form-panel {
+  width: 460px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 30px;
+}
+
+.auth-form-card {
+  width: 100%;
+  max-width: 360px;
+}
+
+.auth-form-title {
+  font-family: "Poppins", system-ui;
+  font-size: 26px;
+  font-weight: 600;
+  color: #262525;
+  margin-bottom: 6px;
+}
+
+.auth-form-desc {
+  color: #7a7a7a;
+  font-size: 14px;
+  margin-bottom: 28px;
+  line-height: 22px;
+}
+
+.auth-field {
+  margin-bottom: 18px;
+}
+
+.auth-field label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #3b3b3b;
+  margin-bottom: 6px;
+  letter-spacing: 0.2px;
+}
+
+.auth-field input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1.5px solid #dcdcdc;
+  font-size: 14px;
+  color: #262525;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  outline: none;
+}
+
+.auth-field input:focus {
+  border-color: #ff9900;
+  box-shadow: 0 0 0 3px rgba(255, 153, 0, 0.15);
+}
+
+.auth-field input.otp-input {
+  letter-spacing: 10px;
+  font-weight: 700;
+  font-size: 20px;
+  text-align: center;
+}
+
+.auth-error {
+  display: block;
+  color: #e13c3c;
+  font-size: 12px;
+  margin-top: 5px;
+  font-weight: 500;
+}
+
+.auth-submit {
+  width: 100%;
+  border: none;
+  background: #ff9900;
+  color: #fff;
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: 0.4px;
+  padding: 13px;
+  border-radius: 10px;
+  cursor: pointer;
+  margin-top: 8px;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.auth-submit:hover:not(:disabled) {
+  background: #e68a00;
+}
+
+.auth-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.auth-banner {
+  margin-bottom: 18px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.auth-banner.ok {
+  background: #e5f8ec;
+  color: #178a45;
+  border: 1px solid #178a45;
+}
+
+.auth-banner.err {
+  background: #fdecec;
+  color: #c62828;
+  border: 1px solid #c62828;
+}
+
+.auth-footer-link {
+  margin-top: 24px;
+  font-size: 13.5px;
+  color: #7a7a7a;
+  text-align: center;
+}
+
+.auth-footer-link a {
+  color: #ff9900;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.auth-footer-link a:hover {
+  text-decoration: underline;
+}
+
+.auth-back-home {
+  position: absolute;
+  top: 24px;
+  right: 30px;
+  font-size: 13px;
+  color: #7a7a7a;
+  text-decoration: none;
+  z-index: 2;
+}
+
+.auth-back-home:hover {
+  color: #ff9900;
+}
+
+@media (max-width: 991px) {
+  .auth-brand {
+    display: none;
+  }
+  .auth-form-panel {
+    width: 100%;
+  }
+}

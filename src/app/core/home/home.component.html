@@ -1,0 +1,813 @@
+<div class="swiper-container">
+  <div class="swiper-wrapper">
+    <div class="swiper-slide">
+      <div class="container">
+        <div class="row" style="padding-top: 9%">
+          <div
+            class="col-lg-6 d-flex align-items-start justify-content-start flex-column banner-content"
+            data-aos="fade-right"
+          >
+            <p class="ban_cen_1">Travel Securely With us !</p>
+
+            <p class="ban_cen_2">
+              Book your taxi from<br />
+              Anywhere today !
+            </p>
+
+            <p class="ban_cen_3">
+              Everything your taxi business needs is already here! Ridek made
+              for taxi services companies!
+            </p>
+
+            <div class="div py-3">
+              <button type="button" class="btnn" (click)="scrollToBooking()">BOOK NOW</button>
+            </div>
+          </div>
+          <div class="col-lg-6" data-aos="fade-left">
+            <div class="ban_img">
+              <img src="/assets/images/car_ban.png" class="img-fluid" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- <div class="swiper-button-prev"></div>
+  <div class="swiper-button-next"></div> -->
+</div>
+
+<section>
+  <div class="container-fluid">
+    <div class="row">
+      <div class="textbox-container">
+        <div class="card textbox-card">
+          <div class="card-body">
+            <div class="car-ra" id="car-ra">
+              <div class="vehicle-picker-heading">
+                <p class="vp-eyebrow">Step 1</p>
+                <p class="vp-title">Choose Your Vehicle</p>
+              </div>
+              <div class="row d-flex align-items-stretch justify-content-evenly g-3">
+                <div class="col-lg-3 col-md-4 col-6">
+                  <div
+                    class="ticket-card"
+                    [class.active]="selectedCabModel() === 'sedan'"
+                    (click)="selectCabModel('sedan')"
+                    role="button"
+                    tabindex="0"
+                  >
+                    <div class="ticket-left">
+                      <img src="/assets/images/car.png" class="ticket-img" alt="Sedan" />
+                      <p class="ticket-name">SEDAN</p>
+                      <p class="ticket-sub">Swift / Etios &middot; 4 Seats</p>
+                    </div>
+                    <div class="ticket-divider"></div>
+                    <div class="ticket-right">
+                      <i class="fa-solid fa-check ticket-check" *ngIf="selectedCabModel() === 'sedan'"></i>
+                      <p class="ticket-price">&#8377;14</p>
+                      <p class="ticket-unit">/ KM</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-lg-3 col-md-4 col-6">
+                  <div
+                    class="ticket-card"
+                    [class.active]="selectedCabModel() === 'suv'"
+                    (click)="selectCabModel('suv')"
+                    role="button"
+                    tabindex="0"
+                  >
+                    <span class="ticket-badge">Popular</span>
+                    <div class="ticket-left">
+                      <img src="/assets/images/car.png" class="ticket-img" alt="SUV" />
+                      <p class="ticket-name">SUV</p>
+                      <p class="ticket-sub">Ertiga / Innova &middot; 6 Seats</p>
+                    </div>
+                    <div class="ticket-divider"></div>
+                    <div class="ticket-right">
+                      <i class="fa-solid fa-check ticket-check" *ngIf="selectedCabModel() === 'suv'"></i>
+                      <p class="ticket-price">&#8377;19</p>
+                      <p class="ticket-unit">/ KM</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-lg-3 col-md-4 col-6">
+                  <div
+                    class="ticket-card"
+                    [class.active]="selectedCabModel() === 'innova'"
+                    (click)="selectCabModel('innova')"
+                    role="button"
+                    tabindex="0"
+                  >
+                    <div class="ticket-left">
+                      <img src="/assets/images/car.png" class="ticket-img" alt="Innova / Xylo" />
+                      <p class="ticket-name">ENOVA/XYLO</p>
+                      <p class="ticket-sub">Spacious &middot; 7 Seats</p>
+                    </div>
+                    <div class="ticket-divider"></div>
+                    <div class="ticket-right">
+                      <i class="fa-solid fa-check ticket-check" *ngIf="selectedCabModel() === 'innova'"></i>
+                      <p class="ticket-price">&#8377;22</p>
+                      <p class="ticket-unit">/ KM</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="booking-state" id="booking-id" >
+            <div class="text-box-tittle">
+              <p>Book Your Ride</p>
+            </div>
+
+
+
+
+            
+
+
+
+
+
+
+
+
+
+          
+            <div class="row">
+              <div
+                class="navtag d-flex align-items-center justify-content-center"
+              >
+                <div class="navitems-1 act" data-target="droptrip">
+                  Drop Trip
+                </div>
+                <div class="navitems-1" data-target="roundtrip">Round Trip</div>
+                <div class="navitems-1" data-target="tourtrip">Tour Trip</div>
+              </div>
+            </div>
+
+            <div class="content-1 contentactive" id="droptrip">
+              <form [formGroup]="dropForm" (ngSubmit)="submitDrop()">
+              <div class="row">
+                <div class="col-lg-3 text-box-top">
+                  <div class="table-box">
+                    <label>Pick Up Location</label>
+                    <input type="text" placeholder="Type a Location" formControlName="pickupLocation" />
+                    <small class="field-error" *ngIf="dropForm.get('pickupLocation')?.invalid && dropForm.get('pickupLocation')?.touched">Pickup location is required (min 3 chars)</small>
+                  </div>
+                </div>
+
+                <div class="col-lg-3 text-box-top">
+                  <div class="table-box">
+                    <label>Drop Off Location</label>
+                    <input type="text" placeholder="Type a Location" formControlName="dropLocation" />
+                    <small class="field-error" *ngIf="dropForm.get('dropLocation')?.invalid && dropForm.get('dropLocation')?.touched">Drop location is required (min 3 chars)</small>
+                  </div>
+                </div>
+
+                <div class="col-lg-3 text-box-top">
+                  <div class="table-box">
+                    <label>Passengers</label>
+                    <input type="number" min="1" max="20" placeholder="Passengers" formControlName="passengers" />
+                    <small class="field-error" *ngIf="dropForm.get('passengers')?.invalid && dropForm.get('passengers')?.touched">Enter 1-20 passengers</small>
+                  </div>
+                </div>
+
+                <div class="col-lg-3 text-box-top">
+                  <div class="table-box">
+                    <label>Mobile No.</label>
+                    <input type="text" placeholder="Mobile No." formControlName="mobileNo" maxlength="10" />
+                    <small class="field-error" *ngIf="dropForm.get('mobileNo')?.invalid && dropForm.get('mobileNo')?.touched">Enter a valid 10-digit mobile number</small>
+                  </div>
+                </div>
+
+                <div class="col-lg-3 text-box-top">
+                  <div class="table-box">
+                    <label>Email-Id</label>
+                    <input type="text" placeholder="Email-id" formControlName="email" />
+                    <small class="field-error" *ngIf="dropForm.get('email')?.invalid && dropForm.get('email')?.touched">Enter a valid email</small>
+                  </div>
+                </div>
+
+                <div
+                  class="col-lg-3 text-box-top d-flex align-items-center justify-content-between"
+                >
+                  <div class="col-lg-6">
+                    <div class="table-box px-1">
+                      <label>Pickup Date</label>
+                      <input type="date" formControlName="pickupDate" />
+                    </div>
+                  </div>
+
+                  <div class="col-lg-6">
+                    <div class="table-box nan px-1">
+                      <label>Pickup Time</label>
+                      <input type="time" formControlName="pickupTime" />
+                    </div>
+                  </div>
+                </div>
+
+                <div
+                  class="col-lg-3 text-box-top d-flex align-items-center justify-content-start"
+                >
+                  <div class="div pt-4">
+                    <button type="submit" class="btnn" id="booking-btn" [disabled]="isSubmitting()">
+                      {{ isSubmitting() ? 'BOOKING...' : 'BOOK NOW' }}
+                    </button>
+                  </div>
+                </div>
+
+                <div class="col-lg-12" *ngIf="dropResult() as res">
+                  <p class="result-banner" [class.result-ok]="res.ok" [class.result-err]="!res.ok">{{ res.message }}</p>
+                </div>
+              </div>
+              </form>
+          </div>
+
+            <div class="content-1" id="roundtrip">
+              <form [formGroup]="roundForm" (ngSubmit)="submitRound()">
+              <div class="row">
+                <div class="col-lg-3 text-box-top">
+                  <div class="table-box">
+                    <label>Pick Up Location</label>
+                    <input type="text" placeholder="Type a Location" formControlName="pickupLocation" />
+                    <small class="field-error" *ngIf="roundForm.get('pickupLocation')?.invalid && roundForm.get('pickupLocation')?.touched">Pickup location is required (min 3 chars)</small>
+                  </div>
+                </div>
+
+                <div class="col-lg-3 text-box-top">
+                  <div class="table-box">
+                    <label>Drop Off Location</label>
+                    <input type="text" placeholder="Type a Location" formControlName="dropLocation" />
+                    <small class="field-error" *ngIf="roundForm.get('dropLocation')?.invalid && roundForm.get('dropLocation')?.touched">Drop location is required (min 3 chars)</small>
+                  </div>
+                </div>
+
+                <div class="col-lg-3 text-box-top">
+                  <div class="table-box">
+                    <label>Passengers</label>
+                    <input type="number" min="1" max="20" placeholder="Passengers" formControlName="passengers" />
+                    <small class="field-error" *ngIf="roundForm.get('passengers')?.invalid && roundForm.get('passengers')?.touched">Enter 1-20 passengers</small>
+                  </div>
+                </div>
+
+                <div class="col-lg-3 text-box-top">
+                  <div class="table-box">
+                    <label>Mobile No.</label>
+                    <input type="text" placeholder="Mobile No." formControlName="mobileNo" maxlength="10" />
+                    <small class="field-error" *ngIf="roundForm.get('mobileNo')?.invalid && roundForm.get('mobileNo')?.touched">Enter a valid 10-digit mobile number</small>
+                  </div>
+                </div>
+
+                <div class="col-lg-3 text-box-top">
+                  <div class="table-box">
+                    <label>Email-Id</label>
+                    <input type="text" placeholder="Email-id" formControlName="email" />
+                    <small class="field-error" *ngIf="roundForm.get('email')?.invalid && roundForm.get('email')?.touched">Enter a valid email</small>
+                  </div>
+                </div>
+
+                <div
+                  class="col-lg-3 text-box-top d-flex align-items-center justify-content-between"
+                >
+                  <div class="col-lg-6">
+                    <div class="table-box px-1">
+                      <label>Pickup Date</label>
+                      <input type="date" formControlName="pickupDate" />
+                    </div>
+                  </div>
+
+                  <div class="col-lg-6">
+                    <div class="table-box nan px-1">
+                      <label>Pickup Time</label>
+                      <input type="time" formControlName="pickupTime" />
+                    </div>
+                  </div>
+                </div>
+
+                <div
+                class="col-lg-3 text-box-top d-flex align-items-center justify-content-between"
+              >
+                <div class="col-lg-6">
+                  <div class="table-box px-1">
+                    <label>Return Date</label>
+                    <input type="date" formControlName="returnDate" />
+                  </div>
+                </div>
+
+                <div class="col-lg-6">
+                  <div class="table-box nan px-1">
+                    <label>Return Time</label>
+                    <input type="time" formControlName="returnTime" />
+                  </div>
+                </div>
+              </div>
+
+                <div
+                  class="col-lg-3 text-box-top d-flex align-items-center justify-content-start"
+                >
+                  <div class="div pt-4">
+                    <button type="submit" class="btnn" id="booking-btn" [disabled]="isSubmitting()">
+                      {{ isSubmitting() ? 'BOOKING...' : 'BOOK NOW' }}
+                    </button>
+                  </div>
+                </div>
+
+                <div class="col-lg-12" *ngIf="roundResult() as res">
+                  <p class="result-banner" [class.result-ok]="res.ok" [class.result-err]="!res.ok">{{ res.message }}</p>
+                </div>
+              </div>
+              </form>
+            </div>
+
+            <div class="content-1" id="tourtrip">
+              <form [formGroup]="tourForm" (ngSubmit)="submitTour()">
+              <div class="row">
+                <div class="col-lg-3 text-box-top">
+                  <div class="table-box">
+                    <label>Pick Up Location</label>
+                    <input type="text" placeholder="Type a Location" formControlName="pickupLocation" />
+                    <small class="field-error" *ngIf="tourForm.get('pickupLocation')?.invalid && tourForm.get('pickupLocation')?.touched">Pickup location is required (min 3 chars)</small>
+                  </div>
+                </div>
+
+                <div class="col-lg-3 text-box-top">
+                  <div class="table-box">
+                    <label>Drop Off Location</label>
+                    <input type="text" placeholder="Type a Location" formControlName="dropLocation" />
+                    <small class="field-error" *ngIf="tourForm.get('dropLocation')?.invalid && tourForm.get('dropLocation')?.touched">Drop location is required (min 3 chars)</small>
+                  </div>
+                </div>
+
+                <div class="col-lg-3 text-box-top">
+                  <div class="table-box">
+                    <label>Passengers</label>
+                    <input type="number" min="1" max="20" placeholder="Passengers" formControlName="passengers" />
+                    <small class="field-error" *ngIf="tourForm.get('passengers')?.invalid && tourForm.get('passengers')?.touched">Enter 1-20 passengers</small>
+                  </div>
+                </div>
+
+                <div class="col-lg-3 text-box-top">
+                  <div class="table-box">
+                    <label>Mobile No.</label>
+                    <input type="text" placeholder="Mobile No." formControlName="mobileNo" maxlength="10" />
+                    <small class="field-error" *ngIf="tourForm.get('mobileNo')?.invalid && tourForm.get('mobileNo')?.touched">Enter a valid 10-digit mobile number</small>
+                  </div>
+                </div>
+
+                <div class="col-lg-3 text-box-top">
+                  <div class="table-box">
+                    <label>Email-Id</label>
+                    <input type="text" placeholder="Email-id" formControlName="email" />
+                    <small class="field-error" *ngIf="tourForm.get('email')?.invalid && tourForm.get('email')?.touched">Enter a valid email</small>
+                  </div>
+                </div>
+
+                <div
+                  class="col-lg-3 text-box-top d-flex align-items-center justify-content-between"
+                >
+                  <div class="col-lg-6">
+                    <div class="table-box px-1">
+                      <label>Pickup Date</label>
+                      <input type="date" formControlName="pickupDate" />
+                    </div>
+                  </div>
+
+                  <div class="col-lg-6">
+                    <div class="table-box nan px-1">
+                      <label>Pickup Time</label>
+                      <input type="time" formControlName="pickupTime" />
+                    </div>
+                  </div>
+                </div>
+
+               
+                <div
+                  class="col-lg-3 text-box-top d-flex align-items-center justify-content-between"
+                >
+                  <div class="col-lg-6">
+                    <div class="table-box px-1">
+                      <label>Return Date</label>
+                      <input type="date" formControlName="returnDate" />
+                    </div>
+                  </div>
+
+                  <div class="col-lg-6">
+                    <div class="table-box nan px-1">
+                      <label>Return Time</label>
+                      <input type="time" formControlName="returnTime" />
+                    </div>
+                  </div>
+                </div>
+
+                <div
+                  class="col-lg-3 text-box-top d-flex align-items-center justify-content-start"
+                >
+                <div class="div pt-4">
+                  <button type="submit" class="btnn" id="booking-btn" [disabled]="isSubmitting()">
+                    {{ isSubmitting() ? 'BOOKING...' : 'BOOK NOW' }}
+                  </button>
+                </div>
+                </div>
+
+                <div class="col-lg-12" *ngIf="tourResult() as res">
+                  <p class="result-banner" [class.result-ok]="res.ok" [class.result-err]="!res.ok">{{ res.message }}</p>
+                </div>
+              </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- === about secction start === -->
+<section class="pt-30 about-section" id="about">
+  <div class="container pt-30 about-section">
+    <div class="row pt-5">
+      <div class="col-lg-6">
+        <img
+          src="/assets/images/about-car.png"
+          class="img-fluid about-img"
+          width="75%"
+        />
+      </div>
+      <div class="col-lg-6">
+        <div class="row">
+          <div class="title">
+            <p class="text-center text-lg-start about_tit">About Us</p>
+          </div>
+          <div class="sub_title">
+            <p>Nsk Drop Taxi is Best and Covenient Service For Customer</p>
+          </div>
+          <div class="abou_sub_menu">
+            <p>
+              We Provide Safe,Smppth and Secure Travel We are Currently
+              Operational in Major Cities like
+              Chennai,Kovai,Mathurai,Trichy,Bangalore and Kerala
+            </p>
+          </div>
+          <div
+            class="abou_content d-flex align-items-center justify-content-start"
+          >
+            <div class="circl">
+              <i class="fa-solid fa-check" style="color: white"></i>
+            </div>
+            <div class="abot_cont">
+              <p class="px-4">Comfort Taxi Service</p>
+            </div>
+          </div>
+
+          <div
+            class="abou_content d-flex align-items-center justify-content-start"
+          >
+            <div class="circl">
+              <i class="fa-solid fa-check" style="color: white"></i>
+            </div>
+            <div class="abot_cont">
+              <p class="px-4">All Over India Taxi Services</p>
+            </div>
+          </div>
+          <div
+            class="abou_content d-flex align-items-center justify-content-start"
+          >
+            <div class="circl">
+              <i class="fa-solid fa-check" style="color: white"></i>
+            </div>
+            <div class="abot_cont">
+              <p class="px-4">Nsk Provide 24/7 Customer Services</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- === about secction end === -->
+
+<!-- === services secvtion start === -->
+<section id="services">
+  <div class="container pt-30">
+    <div class="row">
+      <div class="title d-flex align-items-center justify-content-center">
+        <p>Services</p>
+      </div>
+      <div class="sub_title d-flex align-items-center justify-content-center">
+        <p>Our Best Services for you</p>
+      </div>
+    </div>
+    <div class="pt-5 mode">
+      <div class="row">
+        <div class="col-lg-4">
+          <div class="card">
+            <div class="card-body">
+              <div class="card_img">
+                <img src="/assets/images/card-car.png" class="img-fluid" />
+              </div>
+              <div class="card_tittle">
+                <p>Regular Services</p>
+              </div>
+              <div class="card_content">
+                <p>
+                  Nsk Drop Taxi Service Offers Convenient,One-Way Trips at
+                  affordable rates with Professional Drivers.Enjoy a hassle-free
+                  Journey
+                </p>
+              </div>
+              <div
+                class="card_btn d-flex align-items-center justify-content-center"
+              >
+                <button type="button" class="btn btn-2 hover-slide-right">
+                  Book Now
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="card">
+            <div class="card-body">
+              <div class="card_img">
+                <img src="/assets/images/card-car-1.png" class="img-fluid" />
+              </div>
+              <div class="card_tittle">
+                <p>Airport Transport</p>
+              </div>
+              <div class="card_content">
+                <p class="" style="text-align: start;">
+                   We Provide Smooth and Comfort Journey
+                  and we are provide best timing Services for Airport Drop
+                  Chennai,Maduri,Tuticorin,Tirvandrum
+                </p>
+              </div>
+              <div
+                class="card_btn d-flex align-items-center justify-content-center"
+              >
+                <button type="button" class="btn btn-2 hover-slide-right">
+                  Book Now
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="card">
+            <div class="card-body">
+              <div class="card_img">
+                <img src="/assets/images/card-car.png" class="img-fluid" />
+              </div>
+              <div class="card_tittle">
+                <p>Tour Taxi Services</p>
+              </div>
+              <div class="card_content">
+                <p>
+                  Tour Taxi Services We Provide Smooth And Comfort Journey,We Provide Friendly Drivers,To Provide All Guidance for All the Tourist Places.
+                </p>
+              </div>
+              <div
+                class="card_btn d-flex align-items-center justify-content-center"
+              >
+                <button type="button" class="btn btn-2 hover-slide-right">
+                  Book Now
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- === services secvtion end === -->
+
+<!-- === drop location start === -->
+ <section>
+  <div class="container pt-30">
+    <div class="row">
+      <div class="title d-flex align-items-center justify-content-center">
+        <p>Drop Location’s</p>
+      </div>
+      <div class="sub_title d-flex align-items-center justify-content-center">
+        <p>Our Major Drop Location</p>
+      </div>
+    </div>
+
+    <div class="row pt-5">
+      <div class="slick-carsole">
+        <div
+          class="item-1 d-flex align-items-center justify-content-center flex-column"
+        >
+          <img src="/assets/images/image-1.png" />
+          <p class="text-center py-2">Chennai</p>
+        </div>
+        <div
+          class="item-1 d-flex align-items-center justify-content-center flex-column"
+        >
+          <img src="/assets/images/image-2.png" />
+          <p class="text-center py-2">Trichy </p>
+        </div>
+        <div
+          class="item-1 d-flex align-items-center justify-content-center flex-column"
+        >
+          <img src="/assets/images/image-3.png" />
+          <p class="text-center py-2">Coimbatore </p>
+        </div>
+        <div
+          class="item-1 d-flex align-items-center justify-content-center flex-column"
+        >
+          <img src="/assets/images/image-4.png" />
+          <p class="text-center py-2">Madurai </p>
+        </div>
+        <div
+          class="item-1 d-flex align-items-center justify-content-center flex-column"
+        >
+          <img src="/assets/images/image-5.png" />
+          <p class="text-center py-2">Kanyakumari</p>
+        </div>
+        <div
+          class="item-1 d-flex align-items-center justify-content-center flex-column"
+        >
+          <img src="/assets/images/image-2.png" />
+          <p class="text-center py-2">Trichy</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- === drop location end === -->
+
+<!-- === pakage section start === -->
+<section id="packages">
+  <div class="container pt-30">
+    <div class="row">
+      <div class="title d-flex align-items-center justify-content-center">
+        <p>Packages</p>
+      </div>
+      <div class="sub_title d-flex align-items-center justify-content-center">
+        <p>Choose Our Comfortable Price</p>
+      </div>
+    </div>
+    
+    <div class="row pt-5 mode">
+      <div class="col-lg-4">
+        <div class="card">
+          <div class="card-body">
+            <div class="card_img">
+              <img src="/assets/images/card-car.png" class="img-fluid" />
+            </div>
+            <div class="card_tittle">
+              <p class="text-center pt-2">SEDAN/SWIFT/ETIOS</p>
+              <h5>Rs.14/Km</h5>
+            </div>
+            <div class="card_content">
+              <div
+                class="content-1 d-flex align-items-center justify-content-between"
+              >
+                <p>Initial Charge :</p>
+                <p>Rs.100</p>
+              </div>
+              <div
+                class="content-1 d-flex align-items-center justify-content-between"
+              >
+                <p>Per Mile/KM :</p>
+                <p>Rs.50</p>
+              </div>
+              <div
+                class="content-1 d-flex align-items-center justify-content-between"
+              >
+                <p>Per Stopped Trafic :</p>
+                <p>Rs.20</p>
+              </div>
+              <div
+                class="content-1 d-flex align-items-center justify-content-between"
+              >
+                <p>Passengers :</p>
+                <p>4</p>
+              </div>
+            </div>
+            <div
+              class="card_btn d-flex align-items-center justify-content-center"
+            >
+              <button
+                type="button"
+                class="btn btn-2 hover-slide-right"
+                style="padding: 5px 35px 5px 35px !important"
+              >
+                Book Now
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4">
+        <div class="card">
+          <div class="card-body">
+            <div class="card_img">
+              <img src="/assets/images/card-car.png" class="img-fluid" />
+            </div>
+            <div class="card_tittle">
+              <p class="text-center pt-2">SUV Model </p>
+              <h5>Rs.19/Km</h5>
+            </div>
+            <div class="card_content">
+              <div
+                class="content-1 d-flex align-items-center justify-content-between"
+              >
+                <p>Initial Charge :</p>
+                <p>Rs.100</p>
+              </div>
+              <div
+                class="content-1 d-flex align-items-center justify-content-between"
+              >
+                <p>Per Mile/KM :</p>
+                <p>Rs.50</p>
+              </div>
+              <div
+                class="content-1 d-flex align-items-center justify-content-between"
+              >
+                <p>Per Stopped Trafic :</p>
+                <p>Rs.20</p>
+              </div>
+              <div
+                class="content-1 d-flex align-items-center justify-content-between"
+              >
+                <p>Passengers :</p>
+                <p>4</p>
+              </div>
+            </div>
+            <div
+              class="card_btn d-flex align-items-center justify-content-center"
+            >
+              <button
+                type="button"
+                class="btn btn-2 hover-slide-right"
+                style="padding: 5px 35px 5px 35px !important"
+              >
+                Book Now
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4">
+        <div class="card">
+          <div class="card-body">
+            <div class="card_img">
+              <img src="/assets/images/card-car.png" class="img-fluid" />
+            </div>
+            <div class="card_tittle">
+              <p class="text-center pt-2">INNOVA/XYLO Model</p>
+              <h5>Rs.22/Km</h5>
+            </div>
+            <div class="card_content">
+              <div
+                class="content-1 d-flex align-items-center justify-content-between"
+              >
+                <p>Initial Charge :</p>
+                <p>Rs.100</p>
+              </div>
+              <div
+                class="content-1 d-flex align-items-center justify-content-between"
+              >
+                <p>Per Mile/KM :</p>
+                <p>Rs.50</p>
+              </div>
+              <div
+                class="content-1 d-flex align-items-center justify-content-between"
+              >
+                <p>Per Stopped Trafic :</p>
+                <p>Rs.20</p>
+              </div>
+              <div
+                class="content-1 d-flex align-items-center justify-content-between"
+              >
+                <p>Passengers :</p>
+                <p>7</p>
+              </div>
+            </div>
+            <div
+              class="card_btn d-flex align-items-center justify-content-center"
+            >
+              <button
+                type="button"
+                class="btn btn-2 hover-slide-right"
+                style="padding: 5px 35px 5px 35px !important"
+              >
+                Book Now
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- === pakage section start === -->
